@@ -1146,7 +1146,8 @@ goog.require('ga_urlutils_service');
                 var layer = layers[i];
                 if (layer.get('ebalocator') || layer.get('ebalocatorshort')) {
                   var resId = 'ebaLocator||' + res.attrs.id + '||' +
-                    res.attrs.start + '||'+ res.attrs.end + '||' + res.attrs.type;
+                    res.attrs.start + '||'+ res.attrs.end + '||' +
+                    res.attrs.type;
                   if (layer.id.indexOf(resId) < 0) {
                     $scope.map.removeLayer(layer);
                     i--;
@@ -1403,7 +1404,8 @@ goog.require('ga_urlutils_service');
           gaGlobalOptions, gaDefinePropertiesForLayer, gaStyleFactory) {
         return {
           restrict: 'A',
-          templateUrl: 'components/search/partials/searchtypes_ebaoperating.html',
+          templateUrl: 
+            'components/search/partials/searchtypes_ebaoperating.html',
           scope: {
             options: '=gaSearchEbaOperatingOptions',
             map: '=gaSearchEbaOperatingMap'
