@@ -11,7 +11,8 @@ if [ -d "mf-geoadmin3" ] ; then
     cp -r ../frontend/src/index.mako.html src/
     cp -r ../frontend/src/auth.jsp src/
     cp -r ../frontend/src/geoadmin.mako.appcache src/
-    
+    cp -r ../frontend/externs/* ./externs
+            
     # Add environments
     echo "*** Export environments ***"
     export DEFAULT_TOPIC_ID=themen
@@ -23,6 +24,7 @@ if [ -d "mf-geoadmin3" ] ; then
     echo "*** Fix Makefile ***"
     sed -i -e 's/${PIP_CMD}/${PYTHON_CMD} ${PIP_CMD}/g' Makefile
     sed -i -e 's/${AUTOPEP8_CMD}/${PYTHON_CMD} ${AUTOPEP8_CMD}/g' Makefile
+    sed -i -e 's/--externs externs\/jquery.js/--externs externs\/jquery.js --externs externs\/dompurify.js/g' Makefile
     
     
     # Pipe make and ng processes into file because build errors in jenkins.
