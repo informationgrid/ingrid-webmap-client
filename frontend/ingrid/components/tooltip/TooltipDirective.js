@@ -770,7 +770,8 @@ goog.require('ga_window_service');
                   downloadName += props.distance;
                 }
                 downloadName += '.json';
-                htmlpopup = getEbaOperatingHtmlPopup(layer, feature, downloadName);
+                htmlpopup = getEbaOperatingHtmlPopup(layer, feature,
+                    downloadName);
               }
               feature.set('htmlpopup', htmlpopup);
               if (!isFeatureQueryable(feature)) {
@@ -924,7 +925,8 @@ goog.require('ga_window_service');
                 return htmlpopup;
             }
 
-            var getEbaOperatingHtmlPopup = function(layer, feature, downloadName) {
+            var getEbaOperatingHtmlPopup = function(layer, feature,
+                downloadName) {
                 var htmlpopup =
                   '<div class="htmlpopup-container">' +
                     '<div class="htmlpopup-header">' +

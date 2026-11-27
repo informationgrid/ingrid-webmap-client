@@ -1,3 +1,5 @@
+/* global DOMPurify */
+
 goog.provide('ga_sanitize_service');
 (function() {
 

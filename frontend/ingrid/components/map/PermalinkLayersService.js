@@ -853,7 +853,8 @@ goog.require('ga_wmts_service');
                                   layerId += '||' + feature.properties.type;
                                   layerLabel = feature.properties.abbreviation;
                                   layerLabel += ' - ' + feature.properties.name;
-                                  layerLabel += ' - ' + feature.properties.trackNr;
+                                  layerLabel += ' - ' +
+                                    feature.properties.trackNr;
                                   layerLabel += ' (' +
                                     feature.properties.type + ')';
                                   featureType = feature.geometry.type;
@@ -866,7 +867,8 @@ goog.require('ga_wmts_service');
                                     visible: true,
                                     queryable: true,
                                     ebaoperating: true,
-                                    downloadContent: JSON.stringify(response.data),
+                                    downloadContent: 
+                                        JSON.stringify(response.data),
                                     style: gaStyleFactory.getStyle('marker')
                                   });
                                   gaDefinePropertiesForLayer(ebaOperatingLayer);
