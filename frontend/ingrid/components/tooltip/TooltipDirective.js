@@ -1,3 +1,5 @@
+/* global DOMPurify */
+
 goog.provide('ga_tooltip_directive');
 
 goog.require('ga_browsersniffer_service');
@@ -729,8 +731,9 @@ goog.require('ga_window_service');
               }
               htmlpopup = htmlpopup.
                   replace('{{id}}', id).
-                  replace('{{descr}}', descr).
-                  replace('{{name}}', (name) ? '(' + name + ')' : '');
+                  replace('{{descr}}', DOMPurify.sanitize(descr)).
+                  replace('{{name}}', (name) ? '(' + DOMPurify.sanitize(name) +
+                  ')' : '');
 
               // INGRID: Add pop up for 'bwalocator'
               var downloadName = ''
@@ -772,6 +775,8 @@ goog.require('ga_window_service');
                 downloadName += '.json';
                 htmlpopup = getEbaOperatingHtmlPopup(layer, feature,
                     downloadName);
+              } else {
+                
               }
               feature.set('htmlpopup', htmlpopup);
               if (!isFeatureQueryable(feature)) {
