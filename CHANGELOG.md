@@ -1,3 +1,14 @@
+# Changelog
+
+## 8.5.3 (10.12.2026)
+
+### Features
+
+* Ausführung von JavaScript-Code über Beschriftungen im Kartenviewer möglich (#9627)
+
+### Bugfixes
+
+* Kartenclient: Erstelle PDF für Druck funktioniert nicht mehr (#9759)
 
 ## 8.5.0 (06.10.2026)
 
